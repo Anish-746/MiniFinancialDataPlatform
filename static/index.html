@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Market Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="bg-shape bg-one"></div>
+    <div class="bg-shape bg-two"></div>
+
+    <main class="layout">
+      <aside class="sidebar card">
+        <h1>Market Trend</h1>
+        <p>Choose a stock to visualize trend, returns, and risk.</p>
+        <div id="company-list" class="company-list"></div>
+      </aside>
+
+      <section class="content">
+        <div class="controls card">
+          <label for="days">Range</label>
+          <select id="days">
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="180">Last 180 days</option>
+          </select>
+          <label class="prediction-toggle" for="show-prediction">
+            <input id="show-prediction" type="checkbox" checked />
+            Show 7-day prediction
+          </label>
+          <button id="reload-btn">Reload</button>
+        </div>
+
+        <div class="kpis">
+          <article class="card">
+            <h3>52W High</h3>
+            <p id="kpi-high">-</p>
+          </article>
+          <article class="card">
+            <h3>52W Low</h3>
+            <p id="kpi-low">-</p>
+          </article>
+          <article class="card">
+            <h3>Avg Close</h3>
+            <p id="kpi-avg">-</p>
+          </article>
+        </div>
+
+        <article class="card chart-card">
+          <h2 id="chart-title">Closing Price</h2>
+          <canvas id="price-chart"></canvas>
+        </article>
+
+        <article class="card chart-card">
+          <h2>Daily Return %</h2>
+          <canvas id="return-chart"></canvas>
+        </article>
+
+        <article class="card movers-card">
+          <h2>Top Movers</h2>
+          <div class="movers-grid">
+            <div>
+              <h3>Gainers</h3>
+              <ul id="gainers-list"></ul>
+            </div>
+            <div>
+              <h3>Losers</h3>
+              <ul id="losers-list"></ul>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
